@@ -261,6 +261,7 @@ bool tree_sitter_delphi_external_scanner_scan(void *payload, TSLexer *lexer, con
   if (valid_symbols[ASM_INSTRUCTIONS])
   {
     bool advanced_any = false;
+    int32_t last_char = ' ';
 
     for (;;)
     {
@@ -270,20 +271,23 @@ bool tree_sitter_delphi_external_scanner_scan(void *payload, TSLexer *lexer, con
       }
 
       // Check for a whole-word "end" (case-insensitive) at this position.
-      if (lexer->lookahead == 'e' || lexer->lookahead == 'E')
+      if ((lexer->lookahead == 'e' || lexer->lookahead == 'E') && !(iswalnum(last_char) || last_char == '_'))
       {
         lexer->mark_end(lexer); // tentative end, right before "end"
 
+        last_char = lexer->lookahead;
         lexer->advance(lexer, false);
         int32_t c2 = lexer->lookahead;
 
         if (c2 == 'n' || c2 == 'N')
         {
+          last_char = lexer->lookahead;
           lexer->advance(lexer, false);
           int32_t c3 = lexer->lookahead;
 
           if (c3 == 'd' || c3 == 'D')
           {
+            last_char = lexer->lookahead;
             lexer->advance(lexer, false);
             int32_t after = lexer->lookahead;
 
@@ -310,6 +314,7 @@ bool tree_sitter_delphi_external_scanner_scan(void *payload, TSLexer *lexer, con
         continue;
       }
 
+      last_char = lexer->lookahead;
       lexer->advance(lexer, false);
       advanced_any = true;
     }
