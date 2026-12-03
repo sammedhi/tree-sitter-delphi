@@ -7724,7 +7724,19 @@
     },
     {
       "type": "SYMBOL",
-      "name": "comment"
+      "name": "doc_comment"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "line_comment"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "block_comment"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "brace_comment"
     },
     {
       "type": "SYMBOL",

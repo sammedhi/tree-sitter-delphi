@@ -25,7 +25,10 @@ export default grammar({
   // Skip whitespace and newlines everywhere
   extras: $ => [
     /\s/,
-    $.comment,
+    $.doc_comment,
+    $.line_comment,
+    $.block_comment,
+    $.brace_comment,
     $.invalid_character
   ],
 
