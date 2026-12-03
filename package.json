@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-delphi",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Delphi grammar for tree-sitter",
   "type": "module",
   "repository": {
